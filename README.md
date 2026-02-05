@@ -36,7 +36,13 @@ O agente de IA moderno não deve ser uma ferramenta passiva. Deve ser um parceir
 
 - **Python 3.8+** e `pip`.
 - Acesso a uma **API de LLM** (ex: Perplexity, OpenAI, Gemini) com uma chave de API válida.
-- Um agente de IA que suporte **hooks de ciclo de vida** (ex: Claude Code, Manus).
+- Uma das seguintes **IDEs de IA** instalada:
+  - **Antigravity** - IDE de IA de próxima geração
+  - **Cursor** - Editor de código com IA integrada
+  - **Claude Code** - Ambiente de desenvolvimento Claude
+  - **OpenCode** - IDE open-source com IA
+  - **Kilocode** - Plataforma de desenvolvimento colaborativo
+  - **Manus** - Agente de IA autônomo
 - Permissão para configurar **cron jobs** (recomendado).
 
 ### 🛠️ Etapa 1: Instalação de Dependências
@@ -76,9 +82,31 @@ SONAR_API_KEY="SUA_CHAVE_API_AQUI"
 MEMORY_WORKER_PORT=37777
 ```
 
-### ⚙️ Etapa 4: Configuração dos Hooks
+### ⚙️ Etapa 4: Configuração dos Hooks (Instalador Automático)
 
-Adicione a seguinte configuração ao arquivo de hooks do seu agente (ex: `~/.claude/settings.json`). **Lembre-se de usar o caminho absoluto para os scripts**.
+Use o instalador universal que detecta automaticamente sua IDE e configura os hooks:
+
+```bash
+python3 ./scripts/setup_hooks.py
+```
+
+O instalador irá:
+1. 🔍 Detectar automaticamente quais IDEs estão instaladas
+2. 📋 Apresentar opções de configuração
+3. 💾 Fazer backup das configurações existentes
+4. ⚙️ Instalar os hooks nos arquivos de configuração corretos
+
+**IDEs Suportadas:**
+- Antigravity (`~/.antigravity/settings.json`)
+- Cursor (`~/.cursor/settings.json`)
+- Claude Code (`~/.claude/settings.json`)
+- OpenCode (`~/.opencode/config.json`)
+- Kilocode (`~/.kilocode/settings.json`)
+- Manus (`~/.manus/settings.json`)
+
+#### Instalação Manual (Opcional)
+
+Se preferir configurar manualmente, adicione ao arquivo de configuração da sua IDE:
 
 ```json
 {
